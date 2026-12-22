@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Jasmine | Boutique de Fleurs, Alexandria</title>
+  <meta name="description" content="White Jasmine, Boutique de Fleurs. A florist and gift shop on Saba Pasha, Alexandria. Bouquets, gift boxes, wedding flowers and workshops.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+
+  <style>
+    /* Tokens and palette */
+    :root {
+      --bg-paper: #F8F2E7;
+      --bg-paper-alt: #F2E8D8;
+      --ink: #171310;
+      --ink-soft: #4A423B;
+      --ink-muted: #756A5F;
+      --rose: #A81E3B;
+      --rose-dark: #87162E;
+      --kraft: #A9763D;
+      --kraft-light: #DFCBB2;
+      --border: rgba(23, 19, 16, 0.14);
+      --border-strong: rgba(23, 19, 16, 0.28);
+      --shadow-paper: 0 12px 32px rgba(23, 19, 16, 0.08);
+      --shadow-polaroid: 0 16px 38px rgba(23, 19, 16, 0.14);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Jost', system-ui, sans-serif;
+      --font-logo: 'Parisienne', cursive;
+
+      --container: 1200px;
+      --radius: 2px;
+      --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.75;
+      overflow-x: hidden;
+      padding-bottom: 68px; /* room for the mobile action bar */
+      position: relative;
+    }
+
+    /* light paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.032;
+      background-image: radial-gradient(var(--ink) 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+
+    img { display: block; max-width: 100%; height: auto; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* dismissible concept notice */
+    .demo-banner {
+      background: var(--ink);
+      color: var(--bg-paper);
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(248, 242, 231, 0.14);
+    }
+    .demo-banner p { margin: 0; text-align: center; }
+    .demo-banner .close-banner {
+      color: var(--bg-paper);
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 2px 6px;
+      opacity: 0.8;
+      transition: opacity var(--transition);
+    }
+    .demo-banner .close-banner:hover { opacity: 1; }
+    .demo-banner.hidden { display: none; }
+
+    /* Header */
+    .site-header {
+      background: rgba(248, 242, 231, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      transition: top 0.2s ease;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 14px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .brand-name {
+      font-family: var(--font-logo);
+      font-size: 1.85rem;
+      color: var(--ink);
+      direction: ltr;
+      text-align: left;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--kraft);
+      direction: ltr;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-desktop a {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      position: relative;
+      padding-block: 4px;
+      transition: color var(--transition);
+    }
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--rose);
+      transition: width var(--transition);
+    }
+    .nav-desktop a:hover,
+    .nav-desktop a.active { color: var(--rose); }
+    .nav-desktop a.active::after,
+    .nav-desktop a:hover::after { width: 100%; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Editorial buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--rose);
+      color: var(--bg-paper);
+    }
+    .btn-primary:hover { background: var(--rose-dark); transform: translateY(-1px); }
+    .btn-outline {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--bg-paper); }
+    .btn-kraft {
+      border-color: var(--kraft);
+      color: var(--ink);
+      background: var(--bg-paper-alt);
+    }
+    .btn-kraft:hover { background: var(--kraft); color: var(--bg-paper); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+
+    .header-wa { display: none; }
+
+    /* Mobile menu button */
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: var(--transition);
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-paper);
+      z-index: 950;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--ink);
+    }
+    .mobile-nav a:hover { color: var(--rose); }
+    .mobile-nav .close-mobile {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      line-height: 1;
+      padding: 8px;
+    }
+
+    /* Shared section headings */
+    .section { padding-block: 68px; border-bottom: 1px solid var(--border); }
+    .section-alt { background: var(--bg-paper-alt); }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kraft);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 26px;
+    }
+    .eyebrow::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 18px;
+      height: 1px;
+      background: var(--kraft);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .section-lead {
+      color: var(--ink-soft);
+      max-width: 56ch;
+      font-size: 1rem;
+    }
+
+    /* Editorial polaroid frame */
+    .polaroid {
+      background: #FFFDF8;
+      padding: 12px 12px 34px;
+      box-shadow: var(--shadow-polaroid);
+      border: 1px solid rgba(23, 19, 16, 0.08);
+      position: relative;
+    }
+    .polaroid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .polaroid-caption {
+      position: absolute;
+      bottom: 8px;
+      right: 14px;
+      left: 14px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .tilt-r { transform: rotate(-2.2deg); }
+    .tilt-l { transform: rotate(2.1deg); }
+
+    /* Hero */
+    .hero {
+      padding-block: 48px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 7vw, 4rem);
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero-title em {
+      color: var(--rose);
+      font-style: normal;
+      border-bottom: 2px solid var(--kraft-light);
+    }
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+      max-width: 48ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      border-left: 2px solid var(--kraft);
+      padding-left: 12px;
+    }
+    .hero-visual {
+      max-width: 360px;
+      margin-inline: auto;
+      position: relative;
+    }
+    .hero-stamp {
+      position: absolute;
+      bottom: -14px;
+      right: -14px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--rose);
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--rose);
+      transform: rotate(-10deg);
+      line-height: 1.3;
+      z-index: 2;
+    }
+
+    /* Marquee */
+    .marquee {
+      background: var(--rose);
+      color: var(--bg-paper);
+      overflow: hidden;
+      padding-block: 14px;
+      border-block: 1px solid var(--ink);
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 42px;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 42px;
+    }
+    .marquee-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--kraft-light);
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Collection and filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block: 28px 34px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-soft);
+      background: transparent;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-color: var(--ink);
+    }
+
+    /* Collection grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .product-card {
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      padding: 12px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-paper);
+    }
+    .product-img-wrap {
+      overflow: hidden;
+      background: var(--bg-paper-alt);
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .product-img-wrap img { filter: saturate(.94) sepia(.04);
+      width: 100%;
+      aspect-ratio: 4/5;
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-img-wrap img { filter: saturate(.94) sepia(.04); transform: scale(1.04); }
+    .product-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(248, 242, 231, 0.92);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 1px solid var(--border);
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .product-price {
+      font-weight: 800;
+      color: var(--rose);
+      font-size: 1rem;
+    }
+    .price-disclaimer {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Bouquet builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 30px;
+      align-items: start;
+    }
+    .builder-group { margin-bottom: 26px; }
+    .builder-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .opt-btn {
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-soft);
+      transition: all var(--transition);
+    }
+    .opt-btn:hover { border-color: var(--kraft); }
+    .opt-btn.selected {
+      background: var(--rose);
+      color: var(--bg-paper);
+      border-color: var(--rose);
+    }
+    .addons-list { display: flex; flex-direction: column; gap: 10px; }
+    .addon-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      cursor: pointer;
+    }
+    .addon-check input { accent-color: var(--rose); width: 17px; height: 17px; }
+    .addon-check-left { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; }
+    .addon-price { font-size: 0.86rem; color: var(--kraft); font-weight: 700; }
+
+    .builder-summary {
+      background: #FFFDF9;
+      border: 1.5px solid var(--ink);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+    }
+    .summary-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .summary-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .summary-row strong { color: var(--ink); }
+    .summary-total {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-item
+s: baseline;
+      margin-bottom: 18px;
+    }
+    .summary-total-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--rose);
+    }
+
+    /* Workshops */
+    .workshop-feature {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-top: 30px;
+      margin-bottom: 28px;
+      align-items: center;
+    }
+    .workshop-feature img { width: 100%; aspect-ratio: 4/3; }
+    .workshop-tag {
+      display: inline-block;
+      background: var(--kraft);
+      color: var(--bg-paper);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+    .workshops-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .workshop-item {
+      border-top: 2px solid var(--ink);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .workshop-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+    .workshop-meta {
+      font-size: 0.84rem;
+      color: var(--kraft);
+      font-weight: 700;
+    }
+
+    /* Occasions */
+    .seasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .season-card {
+      background: #FFFDF9;
+      padding: 10px 10px 16px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid var(--border);
+    }
+    .season-card img { width: 100%; aspect-ratio: 4/5; margin-bottom: 10px; }
+    .season-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .season-card p {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .about-quote {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--rose);
+      border-left: 3px solid var(--kraft);
+      padding-left: 16px;
+      margin-block: 22px;
+      line-height: 1.5;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 1px solid var(--border-strong);
+      padding-top: 20px;
+      margin-top: 22px;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--ink-muted); margin-top: 4px; }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .service-row {
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .service-idx {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--kraft);
+      line-height: 1;
+      min-width: 34px;
+    }
+    .service-row h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+    .service-row p { font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 28px;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-item {
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 12px;
+    }
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kraft);
+      margin-bottom: 2px;
+    }
+    .contact-val { font-size: 1rem; color: var(--ink); }
+    .contact-box {
+      background: #FFFDF9;
+      border: 1px solid var(--border-strong);
+      padding: 24px;
+    }
+    .contact-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: var(--bg-paper);
+      padding-block: 42px 28px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .footer-logo {
+      font-family: var(--font-logo);
+      font-size: 2rem;
+      direction: ltr;
+    }
+    .footer-disclaimer {
+      font-size: 0.84rem;
+      color: rgba(248, 242, 231, 0.75);
+      border-left: 2px solid var(--kraft);
+      padding-left: 12px;
+      max-width: 60ch;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(248, 242, 231, 0.55);
+      border-top: 1px solid rgba(248, 242, 231, 0.14);
+      padding-top: 16px;
+      width: 100%;
+    }
+
+    /* Fixed mobile bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: rgba(248, 242, 231, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 880;
+    }
+
+    /* Modals: product and workshop booking */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 19, 16, 0.65);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-paper);
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border: 1.5px solid var(--ink);
+      position: relative;
+      padding: 22px;
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-strong);
+      font-size: 1.3rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-paper);
+      z-index: 2;
+    }
+    .modal-product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .modal-product-grid img { width: 100%; aspect-ratio: 4/5; }
+    .size-options { display: flex; gap: 8px; margin-block: 12px 16px; }
+    .size-btn {
+      flex: 1;
+      padding: 9px 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .size-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-color: var(--ink);
+    }
+
+    /* Workshop booking form */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFDF9;
+      font-size: 0.95rem;
+    }
+    .booking-confirm {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .booking-confirm.show { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--bg-paper);
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 1500;
+      white-space: nowrap;
+      border: 1px solid var(--kraft);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Larger screens */
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none; }
+      .nav-desktop { display: flex; }
+      .header-wa { display: inline-flex; }
+      .menu-toggle { display: none; }
+
+      .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .builder-layout { grid-template-columns: 1.25fr 0.75fr; }
+      .workshop-feature { grid-template-columns: 1fr 1fr; padding: 26px; }
+      .workshops-list { grid-template-columns: repeat(3, 1fr); }
+      .seasons-grid { grid-template-columns: repeat(4, 1fr); }
+      .about-grid { grid-template-columns: 0.9fr 1.1fr; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .contact-grid { grid-template-columns: 1.1fr 0.9fr; }
+      .modal-product-grid { grid-template-columns: 1fr 1.1fr; }
+      .toast { bottom: 28px; }
+    }
+
+    @media (min-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .product-card:nth-child(3n+2) { transform: translateY(16px); }
+      .product-card:nth-child(3n+2):hover { transform: translateY(10px); }
+    }
+
+    /* ================= design review pass ================= */
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    img { height: auto; }
+    .hero-title { text-wrap: balance; }
+    .hero-visual { max-width: 430px; margin-inline-start: auto; width: 100%; }
+    .polaroid img { height: auto; aspect-ratio: 4/5; object-fit: cover; }
+
+    /* Collection cards: editorial, unframed */
+    .product-card { background: transparent; border: 0; padding: 0; }
+    .product-card:hover { transform: none; box-shadow: none; }
+    .product-img-wrap { border-radius: 4px; box-shadow: 0 2px 10px rgba(52,38,24,.10); margin-bottom: 12px; }
+    .product-tag { border: 0; border-radius: 99px; font-size: .68rem; padding: 4px 10px; }
+    .product-name { font-size: 1.12rem; line-height: 1.45; margin-bottom: 3px; }
+    .product-desc { font-size: .8rem; line-height: 1.75; margin-bottom: 10px; }
+    .product-footer { border-top: 1px dashed var(--border); padding-top: 10px; }
+    .product-price { color: var(--ink); font-weight: 700; font-size: .92rem; }
+    .product-footer .btn { padding: 7px 14px; font-size: .8rem; }
+
+    /* Two columns on mobile instead of one long column */
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+    @media (min-width: 560px) { .products-grid { gap: 26px 18px; } }
+    .filter-btn { border-radius: 99px; padding: 7px 15px; font-size: .82rem; }
+    @media (max-width: 400px) { .product-name { font-size: 1rem; } .product-desc { font-size: .76rem; } }
+    @media (min-width: 1024px) {
+      .products-grid { gap: 34px 24px; }
+      .product-card:nth-child(3n+2) { transform: translateY(14px); }
+      .product-card:nth-child(3n+2):hover { transform: translateY(10px); }
+    }
+
+    /* Mobile spacing rhythm */
+    @media (max-width: 767px) {
+      .section { padding-block: 52px; }
+      .hero { padding-block: 26px 36px; }
+      .hero-title { font-size: clamp(1.9rem, 7.4vw, 2.5rem); }
+      .section-title { font-size: clamp(1.6rem, 6vw, 2.1rem); }
+      .modal-product-grid { grid-template-columns: 1fr; }
+      .modal-product-grid img { aspect-ratio: 4/3; object-fit: cover; }
+    }
+
+    /* Content stays visible if the animation never runs */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ================= English typography ================= */
+    body { font-family: var(--font-body); font-weight: 400; line-height: 1.72; letter-spacing: 0.005em; }
+    .brand-name { font-size: 2.15rem; line-height: 1; }
+    .brand-sub { letter-spacing: 0.22em; font-size: 0.62rem; }
+    .nav-desktop a { font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase; font-weight: 500; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.68rem; font-weight: 500; }
+    .hero-title { font-size: clamp(2.5rem, 6.4vw, 4.35rem); line-height: 1.06; letter-spacing: -0.012em; font-weight: 600; }
+    .hero-title em { font-style: italic; }
+    .hero-desc { font-size: 1.06rem; line-height: 1.7; }
+    .hero-note { font-size: 0.8rem; letter-spacing: 0.01em; }
+    .section-title { font-size: clamp(2.05rem, 4.4vw, 3.15rem); line-height: 1.08; letter-spacing: -0.008em; font-weight: 600; text-wrap: balance; }
+    .section-lead { font-size: 1.02rem; line-height: 1.7; }
+    .marquee-item { font-size: 1.55rem; letter-spacing: 0.01em; }
+    .product-name { font-size: 1.22rem; font-weight: 600; }
+    .product-desc { font-size: 0.83rem; line-height: 1.6; }
+    .product-price { letter-spacing: 0.02em; }
+    .builder-label { font-size: 1.32rem; font-weight: 600; }
+    .summary-title { font-size: 1.6rem; font-weight: 600; }
+    .about-quote { font-size: 1.5rem; font-style: italic; font-weight: 500; }
+    .stat-num { font-weight: 600; }
+    .contact-val { font-size: 1.02rem; }
+    .btn { letter-spacing: 0.04em; font-weight: 500; }
+    .filter-btn { letter-spacing: 0.04em; font-weight: 500; }
+    .size-btn, .opt-btn { letter-spacing: 0.02em; }
+    .mobile-nav a { font-size: 1.9rem; }
+    .footer-logo { font-size: 2.2rem; }
+    .demo-banner { letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; }
+    @media (max-width: 767px) {
+      .hero-visual .polaroid-caption { text-align: left; padding-right: 86px; font-size: 0.82rem; }
+      .hero-title { font-size: clamp(2.05rem, 8vw, 2.7rem); line-height: 1.08; }
+      .section-title { font-size: clamp(1.75rem, 6.4vw, 2.25rem); }
+      .brand-name { font-size: 1.85rem; }
+    }
+  </style>
+<body>
+  <!-- 1) Dismissible concept notice -->
+  <div class="demo-banner" id="demoBanner">
+    <p>Design concept: this is not a live shop</p>
+    <button class="close-banner" id="closeBanner" aria-label="Dismiss notice">&times;</button>
+  </div>
+
+  <!-- 2) Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="White Jasmine, Boutique de Fleurs">
+        <span class="brand-name">White Jasmine</span>
+        <span class="brand-sub">Boutique de Fleurs</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#catalog">Collection</a>
+        <a href="#builder">Build a Bouquet</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#occasions">Occasions</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="btn btn-primary btn-sm header-wa js-wa-link" data-msg="Hello White Jasmine, I would like to ask about your arrangements.">WhatsApp</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button class="close-mobile" id="closeMobile" aria-label="Close menu">&times;</button>
+    <a href="#catalog" class="mobile-link">Collection</a>
+    <a href="#builder" class="mobile-link">Build a Bouquet</a>
+    <a href="#workshops" class="mobile-link">Workshops</a>
+    <a href="#occasions" class="mobile-link">Occasions</a>
+    <a href="#about" class="mobile-link">Our Story</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#" class="btn btn-primary js-wa-link" data-msg="Hello White Jasmine, I would like to order a bouquet.">Order on WhatsApp</a>
+  </div>
+
+  <main>
+    <!-- 3) Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Saba Pasha, Alexandria</span>
+          <h1 class="hero-title">Flowers speak without words. <em>We write them</em>, one bouquet at a time.</h1>
+          <p class="hero-desc">
+            From our shop on 4 Ali Fakhry Street we hand-tie bouquets, build vases and pack gift boxes to order, and deliver across Alexandria and Cairo.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Explore the collection</a>
+            <a href="#" class="btn btn-outline js-wa-link" data-msg="Hello White Jasmine, I would like some help choosing a bouquet.">Order on WhatsApp</a>
+          </div>
+          <p class="hero-note">Easy payment with InstaPay or Vodafone Cash. Every order leaves the shop hand-wrapped, with a card.</p>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="polaroid tilt-r">
+            <img src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/hero-bouquet.jpg" alt="A bouquet of fresh flowers from White Jasmine">
+            <span class="polaroid-caption">Every bouquet carries its own signature</span>
+          </div>
+          <div class="hero-stamp">
+            <span>Saba Pasha</span>
+            <span class="num">2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Marquee -->
+    <div class="marquee" aria-label="White Jasmine">
+      <div class="marquee-track">
+        <span class="marquee-item">Every bouquet carries its own signature <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Flowers speak without words <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Every bouquet carries its own signature <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Flowers speak without words <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Every bouquet carries its own signature <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Flowers speak without words <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- 5) Collection -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">The collection</span>
+          <h2 class="section-title">Arrangements made to order</h2>
+          <p class="section-lead">Choose the piece that fits the occasion, then open it to read the details and pick a size.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter the collection">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="bouquets">Bouquets</button>
+          <button class="filter-btn" data-filter="boxes">Gift boxes</button>
+          <button class="filter-btn" data-filter="occasions">Occasions</button>
+          <button class="filter-btn" data-filter="weddings">Weddings</button>
+          <button class="filter-btn" data-filter="vases">Vases &amp; baskets</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- filled by script -->
+        </div>
+        <p class="price-disclaimer">* Prices are indicative for this design concept. The final price is confirmed on WhatsApp, according to the flowers and the season.</p>
+      </div>
+    </section>
+
+    <!-- 6) Build a bouquet -->
+    <section class="section section-alt" id="builder">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Made to measure</span>
+          <h2 class="section-title">Build your own bouquet</h2>
+          <p class="section-lead">Pick the occasion, the flowers, the wrapping and the size. The estimate updates as you choose, and goes to WhatsApp in one tap.</p>
+        </div>
+
+        <div class="builder-layout">
+          <div>
+            <div class="builder-group">
+              <span class="builder-label">1. What is the occasion?</span>
+              <div class="options-grid" data-group="occasion">
+                <button class="opt-btn selected" data-val="Surprise gift" data-price="0">Surprise gift</button>
+                <button class="opt-btn" data-val="Birthday" data-price="0">Birthday</button>
+                <button class="opt-btn" data-val="Congratulations" data-price="0">Congratulations</button>
+                <button class="opt-btn" data-val="Apology" data-price="0">Apology</button>
+                <button class="opt-btn" data-val="Anniversary" data-price="0">Anniversary</button>
+              </div>
+            </div>
+
+            <div class="builder-group">
+              <span class="builder-label">2. The flowers</span>
+              <div class="options-grid" data-group="flower">
+                <button class="opt-btn selected" data-val="Garden red roses" data-price="450">Garden red roses</button>
+                <button class="opt-btn" data-val="Classic white roses" data-price="500">Classic white roses</button>
+                <button class="opt-btn" data-val="Baby roses" data-price="580">Baby roses</button>
+                <button class="opt-btn" data-val="Lisianthus" data-price="620">Lisianthus</button>
+                <button class="opt-btn" data-val="Seasonal peonies" data-price="950">Seasonal peonies</button>
+              </div>
+            </div>
+
+            <div class="builder-group">
+              <span class="builder-label">3. The wrapping</span>
+              <div class="options-grid" data-group="wrap">
+                <button class="opt-btn selected" data-val="Natural kraft paper" data-price="80">Natural kraft paper</button>
+                <button class="opt-btn" data-val="Vintage newsprint" data-price="110">Vintage newsprint</button>
+                <button class="opt-btn" data-val="Ivory cloth and tulle" data-price="150">Ivory cloth and tulle</button>
+              </div>
+            </div>
+
+            <div class="builder-group">
+              <span class="builder-label">4. The size</span>
+              <div class="options-grid" data-group="size">
+                <button class="opt-btn" data-val="Petite" data-mult="0.85">Petite</button>
+                <button class="opt-btn selected" data-val="Classic" data-mult="1">Classic</button>
+                <button class="opt-btn" data-val="Grand" data-mult="1.35">Grand</button>
+              </div>
+            </div>
+
+            <div class="builder-group">
+              <span class="builder-label">5. A little extra</span>
+              <div class="addons-list">
+                <label class="addon-check">
+                  <span class="addon-check-left">
+                    <input type="checkbox" class="js-addon" data-name="Luxury chocolate box" data-price="320">
+                    <span>Luxury chocolate box</span>
+                  </span>
+                  <span class="addon-price num">+320 EGP</span>
+                </label>
+                <label class="addon-check">
+                  <span class="addon-check-left">
+                    <input type="checkbox" class="js-addon" data-name="Handwritten note card" data-price="45">
+                    <span>Handwritten note card</span>
+                  </span>
+                  <span class="addon-price num">+45 EGP</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-summary" aria-label="Your bouquet">
+            <h3 class="summary-title">Your bouquet</h3>
+            <div class="summary-rows">
+              <div class="summary-row"><span>Occasion</span><strong id="sumOccasion">Surprise gift</strong></div>
+              <div class="summary-row"><span>Flowers</span><strong id="sumFlower">Garden red roses</strong></div>
+              <div class="summary-row"><span>Wrapping</span><strong id="sumWrap">Natural kraft paper</strong></div>
+              <div class="summary-row"><span>Size</span><strong id="sumSize">Classic</strong></div>
+              <div class="summary-row"><span>Extras</span><strong id="sumAddons">None</strong></div>
+            </div>
+            <div class="summary-total">
+              <span>Estimate</span>
+              <span class="summary-total-val num" id="sumTotal">530 EGP</span>
+            </div>
+            <a href="#" id="builderWaBtn" class="btn btn-primary" style="width: 100%;">Send the details on WhatsApp</a>
+            <p class="price-disclaimer" style="margin-top: 10px;">* Indicative price for this design concept.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) Workshops -->
+    <section class="section" id="workshops">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">The studio</span>
+          <h2 class="section-title">Flower arranging workshops</h2>
+          <p class="section-lead">You love flowers and would like to arrange them yourself? Our workshops are small, warm, and open to every age.</p>
+        </div>
+
+        <article class="workshop-feature reveal">
+          <img src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/workshop-1.jpg" alt="The Sketch &amp; Bloom workshop, arranging flowers and painting in watercolour">
+          <div>
+            <span class="workshop-tag">Signature workshop</span>
+            <h3 class="section-title" style="font-size: 2rem;">Sketch &amp; Bloom</h3>
+            <p style="color: var(--ink-soft); margin-bottom: 14px;">
+              Two and a half hours between flowers and watercolour. We tie a small bouquet, then paint it, and you take both home.
+            </p>
+            <p style="font-size: 0.88rem; color: var(--kraft); font-weight: 700; margin-bottom: 18px;">
+              Flowers and materials included. Places are limited.
+            </p>
+            <button class="btn btn-primary js-book-ws" data-ws="Sketch &amp; Bloom (flowers, drawing and watercolour)">Reserve a seat</button>
+          </div>
+        </article>
+
+        <div class="workshops-list reveal">
+          <div class="workshop-item">
+            <div>
+              <span class="workshop-meta">For adults</span>
+              <h3>Beginners' workshop</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-soft);">Choosing stems, the spiral hand-tie and a clean kraft wrap, starting from nothing.</p>
+            </div>
+            <button class="btn btn-outline btn-sm js-book-ws" data-ws="Beginners' workshop">Reserve a seat</button>
+          </div>
+
+          <div class="workshop-item">
+            <div>
+              <span class="workshop-meta num">Age 11+</span>
+              <h3>Young florists</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-soft);">A safe, playful class on colour and stems, with a card to take home for mum.</p>
+            </div>
+            <button class="btn btn-outline btn-sm js-book-ws" data-ws="Young florists (11+)">Reserve a seat</button>
+          </div>
+
+          <div class="workshop-item">
+            <div>
+              <span class="workshop-meta">By season</span>
+              <h3>Seasonal workshops</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-soft);">Valentine's, Christmas, Sham El-Nessim and Mother's Day, with new ideas every year.</p>
+            </div>
+            <button class="btn btn-outline btn-sm js-book-ws" data-ws="Seasonal workshops">Reserve a seat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) Occasions -->
+    <section class="section section-alt" id="occasions">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Every season has its flower</span>
+          <h2 class="section-title">Occasions we prepare for with you</h2>
+        </div>
+
+        <div class="seasons-grid reveal">
+          <div class="season-card tilt-r">
+            <img src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/season-1.jpg" alt="Valentine's arrangement">
+            <h3>Valentine's</h3>
+            <p>Deep reds, classic wrap</p>
+          </div>
+          <div class="season-card tilt-l">
+            <img src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/season-2.jpg" alt="Christmas arrangement">
+            <h3>Christmas</h3>
+            <p>Winter warmth, kraft touches</p>
+          </div>
+          <div class="season-card tilt-r">
+            <img src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/season-3.jpg" alt="Sham El-Nessim arrangement">
+            <h3>Sham El-Nessim</h3>
+            <p>Light spring colour</p>
+          </div>
+          <div class="season-card tilt-l">
+            <img src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/season-4.jpg" alt="Mother's Day arrangement">
+            <h3>Mother's Day</h3>
+            <p>Bouquets and baskets that lift the day</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9) About -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="polaroid tilt-l reveal">
+          <img src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/about-table.jpg" alt="The work table at White Jasmine">
+          <span class="polaroid-caption">From the heart of Saba Pasha, Alexandria</span>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">Our story</span>
+          <h2 class="section-title">Eman Fathy, and flowers with a story</h2>
+          <p style="color: var(--ink-soft);">
+            White Jasmine began with a real love of flowers and the small details that change someone's day. Over the years in Saba Pasha we have learned that a bouquet is never just stems gathered together: it is a message that carries what you feel without a word.
+          </p>
+          <blockquote class="about-quote">
+            "Flowers are a language without words. Our work is to find, for every feeling, the flower that says it."
+          </blockquote>
+          <p style="color: var(--ink-soft);">
+            Whether you are sending a surprise, dressing a wedding, or stepping out of the noise for an evening workshop, every bouquet leaves with its own signature.
+          </p>
+
+          <div class="stats-row">
+            <div>
+              <div class="stat-num num">15+</div>
+              <div class="stat-label">Years of practice</div>
+            </div>
+            <div>
+              <div class="stat-num num">2</div>
+              <div class="stat-label">Cities delivered</div>
+            </div>
+            <div>
+              <div class="stat-num num">4</div>
+              <div class="stat-label">Workshop seasons</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10) Services -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">What we do</span>
+          <h2 class="section-title">Our services at White Jasmine</h2>
+        </div>
+
+        <div class="services-grid reveal">
+          <div class="service-row">
+            <span class="service-idx num">01</span>
+            <div>
+              <h3>Daily bouquets and vases</h3>
+              <p>Fresh arrangements made to order, finished in kraft, newsprint or a proper vase.</p>
+            </div>
+          </div>
+          <div class="service-row">
+            <span class="service-idx num">02</span>
+            <div>
+              <h3>Gift boxes with chocolate</h3>
+              <p>Roses, chocolate and a handwritten card, put together for the good surprises.</p>
+            </div>
+          </div>
+          <div class="service-row">
+            <span class="service-idx num">03</span>
+            <div>
+              <h3>Weddings and event styling</h3>
+              <p>The bridal bouquet, the hall, the entrance: planned with you, to your taste and your budget.</p>
+            </div>
+          </div>
+          <div class="service-row">
+            <span class="service-idx num">04</span>
+            <div>
+              <h3>Delivery in Alexandria and Cairo</h3>
+              <p>Careful delivery to the door in both cities, with easy payment by InstaPay or Vodafone Cash.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11) Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Come by</span>
+          <h2 class="section-title">Let's stay close</h2>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-label">Address</div>
+              <div class="contact-val">4 Ali Fakhry Street, Saba Pasha, Alexandria</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Instagram</div>
+              <div class="contact-val num" style="direction: ltr; text-align: left;">@whitejasmine.alex</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Delivery</div>
+              <div class="contact-val">Alexandria and Cairo</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Payment</div>
+              <div class="contact-val">InstaPay, Vodafone Cash</div>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h3>Order, or just ask</h3>
+            <p style="font-size: 0.92rem; color: var(--ink-soft);">
+              Message us on WhatsApp and we will come back with the details and the times we have free, or open the map and come by the shop.
+            </p>
+            <div class="contact-actions">
+              <a href="#" class="btn btn-primary js-wa-link" data-msg="Hello White Jasmine, I would like to ask about a new order.">WhatsApp us</a>
+              <a href="https://maps.google.com/?q=4+Ali+Fakhry+Saba+Pasha+Alexandria" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open in Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12) Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">White Jasmine</div>
+      <p class="footer-disclaimer">
+        Please note: this is a design concept, made to show the idea and the look only. It is not a live shop, there is no cart and no payment. The prices shown are indicative.
+      </p>
+      <div class="footer-copy">
+        &copy; <span class="num">2026</span> White Jasmine, Boutique de Fleurs | 4 Ali Fakhry Street, Saba Pasha, Alexandria
+      </div>
+    </div>
+  </footer>
+
+  <!-- 13) Mobile action bar -->
+  <div class="mobile-bar">
+    <a href="#" class="btn btn-primary btn-sm js-wa-link" data-msg="Hello White Jasmine, I would like to order a bouquet.">WhatsApp</a>
+    <a href="#catalog" class="btn btn-outline btn-sm">Collection</a>
+  </div>
+
+  <!-- Product modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalProdName">
+      <button class="modal-close" id="closeProductModal" aria-label="Close">&times;</button>
+      <div class="modal-product-grid">
+        <img id="modalProdImg" src="https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-red-roses-bouquet.jpg" alt="">
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <span class="eyebrow" id="modalProdCat">Bouquets</span>
+          <h3 id="modalProdName" class="section-title" style="font-size: 1.8rem; margin-bottom: 8px;">Arrangement name</h3>
+          <p id="modalProdDesc" style="color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 14px;"></p>
+
+          <strong style="font-size: 0.88rem;">Choose a size:</strong>
+          <div class="size-options" id="modalSizes">
+            <button class="size-btn" data-size="Petite" data-mult="0.85">Petite</button>
+            <button class="size-btn active" data-size="Classic" data-mult="1">Classic</button>
+            <button class="size-btn" data-size="Grand" data-mult="1.35">Grand</button>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <span style="font-size: 0.85rem; color: var(--ink-muted);">Estimate:</span>
+            <div id="modalProdPrice" class="num" style="font-size: 1.55rem; font-weight: 800; color: var(--rose);">0 EGP</div>
+          </div>
+
+          <a href="#" id="modalWaBtn" class="btn btn-primary" style="width: 100%;">Order this arrangement on WhatsApp</a>
+          <p class="price-disclaimer" style="margin-top: 8px;">* Indicative price for this design concept.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workshop booking modal -->
+  <div class="modal-backdrop" id="workshopModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width: 480px;">
+      <button class="modal-close" id="closeWorkshopModal" aria-label="Close">&times;</button>
+      <div id="bookingFormWrap">
+        <span class="eyebrow">Concept booking</span>
+        <h3 class="section-title" style="font-size: 1.7rem; margin-bottom: 14px;">Reserve your seat</h3>
+        <form id="workshopForm">
+          <div class="form-group">
+            <label for="wsName">Name</label>
+            <input type="text" id="wsName" required placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="wsPhone">Mobile number</label>
+            <input type="tel" id="wsPhone" required placeholder="010 0000 0000">
+          </div>
+          <div class="form-group">
+            <label for="wsSeats">Seats</label>
+            <input type="number" id="wsSeats" min="1" max="10" value="1" required>
+          </div>
+          <div class="form-group">
+            <label for="wsSelect">Workshop</label>
+            <select id="wsSelect" required>
+              <option value="Sketch &amp; Bloom (flowers, drawing and watercolour)">Sketch &amp; Bloom (flowers, drawing and watercolour)</option>
+              <option value="Beginners' workshop">Beginners' workshop</option>
+              <option value="Young florists (11+)">Young florists (11+)</option>
+              <option value="Seasonal workshops">Seasonal workshops</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm concept booking</button>
+        </form>
+      </div>
+
+      <div class="booking-confirm" id="bookingConfirm">
+        <span class="eyebrow">Concept booking noted</span>
+        <h3 class="section-title" style="font-size: 1.7rem; margin-bottom: 10px;">Your seat is recorded in this concept</h3>
+        <p style="color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 20px;" id="bookingSummaryText"></p>
+        <button class="btn btn-outline" id="closeConfirmBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Single source for the shop's WhatsApp number
+    const WA_NUMBER = '201096567935';
+
+    function buildWaUrl(message) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Wire every static WhatsApp button
+    document.querySelectorAll('.js-wa-link').forEach((el) => {
+      const msg = el.dataset.msg || 'Hello White Jasmine, I would like to ask about your arrangements.';
+      el.href = buildWaUrl(msg);
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+    });
+
+    // The twelve arrangements
+    const PRODUCTS = [
+      { id: 1,  name: 'Classic Red Roses', cat: 'bouquets', catLabel: 'Bouquets', price: 450, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-red-roses-bouquet.jpg', desc: 'Garden red roses, wrapped in kraft and tied with raffia. The classic that never misses.' },
+      { id: 2,  name: 'White Kraft Bouquet', cat: 'bouquets', catLabel: 'Bouquets', price: 380, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-white-kraft.jpg', desc: 'White roses and baby\'s breath in plain kraft. For congratulations and new beginnings.' },
+      { id: 3,  name: 'Chocolate & Rose Box', cat: 'boxes', catLabel: 'Gift boxes', price: 650, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-choc-box.jpg', desc: 'Red roses and chocolate in a wooden box, with the card on us.' },
+      { id: 4,  name: 'Pink Chrysanthemum', cat: 'vases', catLabel: 'Vases & baskets', price: 520, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-chrys.jpg', desc: 'Pink chrysanthemums in a vase. Two weeks of colour, and no fuss.' },
+      { id: 5,  name: 'Bird of Paradise', cat: 'occasions', catLabel: 'Occasions', price: 475, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-bird.jpg', desc: 'Orange strelitzia, for a graphic, architectural corner.' },
+      { id: 6,  name: 'Pink Lisianthus', cat: 'bouquets', catLabel: 'Bouquets', price: 420, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-lisianthus.jpg', desc: 'Soft lisianthus in kraft paper. Quiet, and very elegant.' },
+      { id: 7,  name: 'Woven Basket', cat: 'vases', catLabel: 'Vases & baskets', price: 750, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-basket.jpg', desc: 'Seasonal flowers in a natural wicker basket, for the house or the office.' },
+      { id: 8,  name: 'Bridal Bouquet', cat: 'weddings', catLabel: 'Weddings', price: 1200, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-bride.jpg', desc: 'White and cream bridal work, designed with you detail by detail.' },
+      { id: 9,  name: 'Baby Roses', cat: 'occasions', catLabel: 'Occasions', price: 550, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-babyrose.jpg', desc: 'Pale baby roses in a small glass vase.' },
+      { id: 10, name: 'Magenta Peony', cat: 'bouquets', catLabel: 'Bouquets', price: 690, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-peony.jpg', desc: 'Peonies in one bold shade, for birthdays and good news.' },
+      { id: 11, name: 'Newspaper Wrap', cat: 'occasions', catLabel: 'Occasions', price: 350, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-newspaper.jpg', desc: 'Seasonal stems in newsprint, the way we wrap them at the studio.' },
+      { id: 12, name: 'White Roses & Cards', cat: 'boxes', catLabel: 'Gift boxes', price: 490, img: 'https://ahmad-muhamma.github.io/white-jasmine-demo/assets/img/p-whitecards.jpg', desc: 'White roses with a card written by hand.' }
+    ];
+
+    const productsGrid = document.getElementById('productsGrid');
+    const formatPrice = (n) => `EGP ${Math.round(n).toLocaleString('en-US')}`;
+
+    // Toast
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    // Render the collection
+    function renderProducts(filter = 'all') {
+      const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+      productsGrid.innerHTML = list.map(p => `
+        <article class="product-card" data-id="${p.id}">
+          <div class="product-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            <span class="product-tag">${p.catLabel}</span>
+          </div>
+          <h3 class="product-name">${p.name}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-footer">
+            <span class="product-price num">${formatPrice(p.price)}</span>
+            <button class="btn btn-outline btn-sm" type="button">Order</button>
+          </div>
+        </article>
+      `).join('');
+
+      productsGrid.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', () => openProductModal(Number(card.dataset.id)));
+      });
+    }
+    renderProducts();
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.filter);
+        showToast(`Showing: ${btn.textContent}`);
+      });
+    });
+
+    // Product modal and size choice
+    const productModal = document.getElementById('productModal');
+    let currentProduct = null;
+    let currentSize = { label: 'Classic', mult: 1 };
+
+    function updateModalPrice() {
+      if (!currentProduct) return;
+      const total = currentProduct.price * currentSize.mult;
+      document.getElementById('modalProdPrice').textContent = formatPrice(total);
+      const msg = `Hello White Jasmine, I would like to order:\n- Arrangement: ${currentProduct.name}\n- Size: ${currentSize.label}\n- Indicative price: ${formatPrice(total)}`;
+      const waBtn = document.getElementById('modalWaBtn');
+      waBtn.href = buildWaUrl(msg);
+      waBtn.target = '_blank';
+      waBtn.rel = 'noopener noreferrer';
+    }
+
+    function openProductModal(id) {
+      currentProduct = PRODUCTS.find(p => p.id === id);
+      if (!currentProduct) return;
+      document.getElementById('modalProdImg').src = currentProduct.img;
+      document.getElementById('modalProdImg').alt = currentProduct.name;
+      document.getElementById('modalProdCat').textContent = currentProduct.catLabel;
+      document.getElementById('modalProdName').textContent = currentProduct.name;
+      document.getElementById('modalProdDesc').textContent = currentProduct.desc;
+
+      currentSize = { label: 'Classic', mult: 1 };
+      document.querySelectorAll('#modalSizes .size-btn').forEach((b, i) => b.classList.toggle('active', i === 1));
+      updateModalPrice();
+      productModal.classList.add('open');
+      productModal.setAttribute('aria-hidden', 'false');
+    }
+
+    document.querySelectorAll('#modalSizes .size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modalSizes .size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSize = { label: btn.dataset.size, mult: Number(btn.dataset.mult) };
+        updateModalPrice();
+      });
+    });
+
+    function closeProductModal() {
+      productModal.classList.remove('open');
+      productModal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('closeProductModal').addEventListener('click', closeProductModal);
+    productModal.addEventListener('click', (e) => { if (e.target === productModal) closeProductModal(); });
+
+    // Bouquet builder
+    const builderState = {
+      occasion: 'Surprise gift',
+      flower: { val: 'Garden red roses', price: 450 },
+      wrap: { val: 'Natural kraft paper', price: 80 },
+      size: { val: 'Classic', mult: 1 }
+    };
+
+    function updateBuilder() {
+      const addons = Array.from(document.querySelectorAll('.js-addon:checked'));
+      const addonsTotal = addons.reduce((acc, el) => acc + Number(el.dataset.price), 0);
+      const addonsNames = addons.length ? addons.map(el => el.dataset.name).join(' + ') : 'None';
+
+      const base = (builderState.flower.price + builderState.wrap.price) * builderState.size.mult;
+      const total = base + addonsTotal;
+
+      document.getElementById('sumOccasion').textContent = builderState.occasion;
+      document.getElementById('sumFlower').textContent = builderState.flower.val;
+      document.getElementById('sumWrap').textContent = builderState.wrap.val;
+      document.getElementById('sumSize').textContent = builderState.size.val;
+      document.getElementById('sumAddons').textContent = addonsNames;
+      document.getElementById('sumTotal').textContent = formatPrice(total);
+
+      const msg = `Hello White Jasmine, I put a bouquet together on your site:\n- Occasion: ${builderState.occasion}\n- Flowers: ${builderState.flower.val}\n- Wrapping: ${builderState.wrap.val}\n- Size: ${builderState.size.val}\n- Extras: ${addonsNames}\n- Indicative price: ${formatPrice(total)}`;
+      const waBtn = document.getElementById('builderWaBtn');
+      waBtn.href = buildWaUrl(msg);
+      waBtn.target = '_blank';
+      waBtn.rel = 'noopener noreferrer';
+    }
+
+    document.querySelectorAll('.options-grid').forEach(group => {
+      const key = group.dataset.group;
+      group.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          if (key === 'occasion') builderState.occasion = btn.dataset.val;
+          if (key === 'flower') builderState.flower = { val: btn.dataset.val, price: Number(btn.dataset.price) };
+          if (key === 'wrap') builderState.wrap = { val: btn.dataset.val, price: Number(btn.dataset.price) };
+          if (key === 'size') builderState.size = { val: btn.dataset.val, mult: Number(btn.dataset.mult) };
+          updateBuilder();
+        });
+      });
+    });
+    document.querySelectorAll('.js-addon').forEach(cb => cb.addEventListener('change', updateBuilder));
+    updateBuilder();
+
+    // Workshop booking modal
+    const workshopModal = document.getElementById('workshopModal');
+    const bookingFormWrap = document.getElementById('bookingFormWrap');
+    const bookingConfirm = document.getElementById('bookingConfirm');
+    const wsSelect = document.getElementById('wsSelect');
+
+    document.querySelectorAll('.js-book-ws').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wsSelect.value = btn.dataset.ws;
+        bookingFormWrap.style.display = 'block';
+        bookingConfirm.classList.remove('show');
+        workshopModal.classList.add('open');
+        workshopModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeWorkshopModal() {
+      workshopModal.classList.remove('open');
+      workshopModal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('closeWorkshopModal').addEventListener('click', closeWorkshopModal);
+    document.getElementById('closeConfirmBtn').addEventListener('click', closeWorkshopModal);
+    workshopModal.addEventListener('click', (e) => { if (e.target === workshopModal) closeWorkshopModal(); });
+
+    document.getElementById('workshopForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('wsName').value.trim();
+      const seats = document.getElementById('wsSeats').value;
+      const ws = wsSelect.value;
+      bookingFormWrap.style.display = 'none';
+      document.getElementById('bookingSummaryText').textContent =
+        `Thank you, ${name}. A concept booking for ${seats} seat(s) in "${ws}" has been noted. Nothing was saved or sent, because this is a design concept.`;
+      bookingConfirm.classList.add('show');
+      showToast('Concept booking noted');
+      e.target.reset();
+    });
+
+    // Dismiss the concept notice
+    const demoBanner = document.getElementById('demoBanner');
+    document.getElementById('closeBanner').addEventListener('click', () => {
+      demoBanner.classList.add('hidden');
+      showToast('Notice hidden');
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    function toggleMenu(open) {
+      mobileNav.classList.toggle('open', open);
+      menuToggle.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      mobileNav.setAttribute('aria-hidden', String(!open));
+    }
+    menuToggle.addEventListener('click', () => toggleMenu(!mobileNav.classList.contains('open')));
+    document.getElementById('closeMobile').addEventListener('click', () => toggleMenu(false));
+    document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+    // Reveal on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Highlight the section in view
+    const navLinks = document.querySelectorAll('.nav-desktop a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(sec => sectionObserver.observe(sec));
+
+    // Safety net so nothing stays hidden if the observer never fires
+    const revealFirstScreen = () => {
+      document.querySelectorAll('.reveal').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.1) el.classList.add('visible');
+      });
+    };
+    revealFirstScreen();
+    window.addEventListener('load', () => setTimeout(revealFirstScreen, 400));
+  </script>
+
+</body>
+</html>
